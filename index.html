@@ -72,14 +72,18 @@ a { color: inherit; text-decoration: none; }
 /* ---------- nav ---------- */
 
 .nav {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(35 * var(--u));
-  background: linear-gradient(100deg, #B9FCFB 0%, #B6F8F7 38%, #B3EFEF 100%);
+  height: calc(35 * var(--u));
+  background: rgba(255, 255, 255, 0.733);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
 }
 
 .nav__inner {
