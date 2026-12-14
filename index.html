@@ -72,6 +72,9 @@ a { color: inherit; text-decoration: none; }
 /* ---------- nav ---------- */
 
 .nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -100,7 +103,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   gap: calc(16 * var(--u));
-  font-size: calc(9.8 * var(--u));
+  font-size: calc(9.2 * var(--u));
   font-weight: 500;
   letter-spacing: -0.02em;
   color: #0B1014;
@@ -137,7 +140,7 @@ a { color: inherit; text-decoration: none; }
 
 .section__title {
   margin: 0;
-  font-size: calc(28.7 * var(--u));
+  font-size: calc(26.6 * var(--u));
   line-height: 1.25;
   font-weight: 400;
   letter-spacing: -0.014em;
@@ -147,7 +150,7 @@ a { color: inherit; text-decoration: none; }
   margin: calc(9 * var(--u)) 0 0;
   max-width: calc(430 * var(--u));
   color: var(--muted);
-  font-size: calc(13.7 * var(--u));
+  font-size: calc(12.9 * var(--u));
   line-height: 1.21;
   font-weight: 500;
   letter-spacing: -0.012em;
@@ -183,7 +186,7 @@ a { color: inherit; text-decoration: none; }
 
 .person__name {
   margin: 0;
-  font-size: calc(24.5 * var(--u));
+  font-size: calc(22.6 * var(--u));
   line-height: 1.05;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -210,10 +213,22 @@ a { color: inherit; text-decoration: none; }
 
 .service__name {
   margin: 0;
-  font-size: calc(23.6 * var(--u));
+  font-size: calc(21.4 * var(--u));
   line-height: 1.05;
   font-weight: 400;
   letter-spacing: -0.02em;
+}
+
+/* coming-soon state: content stays readable but clearly inactive */
+.service--soon {
+  cursor: default;
+  /* keep the card clear of the sticky header when jumped to from the nav */
+  scroll-margin-top: calc(45 * var(--u));
+}
+
+.service--soon .service__logo,
+.service--soon .service__name {
+  opacity: 0.5;
 }
 
 /* ---------- documents ---------- */
@@ -243,30 +258,26 @@ a { color: inherit; text-decoration: none; }
 .doc::after {
   content: "";
   position: absolute;
-  inset: 40% 0 0;
-  background: linear-gradient(to top, rgba(6, 10, 16, .38), rgba(6, 10, 16, 0));
+  inset: 42% 0 0;
+  background: linear-gradient(to top,
+    rgba(6, 10, 16, .80) 0%,
+    rgba(6, 10, 16, .80) 28%,
+    rgba(6, 10, 16, 0) 100%);
   pointer-events: none;
 }
 
 .doc__label {
   position: absolute;
-  left: calc(16 * var(--u));
-  right: calc(3 * var(--u));
-  bottom: calc(5 * var(--u));
+  left: calc(22 * var(--u));
+  right: calc(14 * var(--u));
+  bottom: calc(20 * var(--u));
   margin: 0;
   color: #fff;
-  font-size: calc(21.6 * var(--u));
-  line-height: 1.4;
+  font-size: calc(17 * var(--u));
+  line-height: 1.24;
   font-weight: 500;
   letter-spacing: 0;
   z-index: 1;
-}
-
-.doc__label--sm {
-  bottom: calc(25 * var(--u));
-  left: calc(26 * var(--u));
-  font-size: calc(16.7 * var(--u));
-  line-height: 1.2;
 }
 
 /* ---------- footer ---------- */
@@ -286,14 +297,14 @@ a { color: inherit; text-decoration: none; }
 .footer__tagline {
   margin: calc(9 * var(--u)) 0 0;
   color: var(--muted-soft);
-  font-size: calc(12.7 * var(--u));
+  font-size: calc(11.9 * var(--u));
   line-height: 1.3;
   font-weight: 450;
 }
 
 .footer__signature {
   margin: calc(8 * var(--u)) 0 0;
-  font-size: calc(16.9 * var(--u));
+  font-size: calc(15.6 * var(--u));
   line-height: 1.3;
   font-weight: 450;
   letter-spacing: -0.02em;
@@ -336,10 +347,10 @@ a { color: inherit; text-decoration: none; }
 
     <section class="section" aria-labelledby="service">
       <h2 class="section__title" id="service">Service</h2>
-      <a class="service" id="account" href="#account">
+      <div class="service service--soon" id="account" aria-disabled="true">
         <img class="service__logo" src="./images/artichoke-logo.svg" alt="" width="20" height="20">
-        <p class="service__name">Artichoke Account</p>
-      </a>
+        <p class="service__name">もうすぐ…</p>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="documents">
@@ -352,7 +363,7 @@ a { color: inherit; text-decoration: none; }
         </article>
         <article class="doc">
           <img class="doc__img" src="./images/document-2.webp" alt="">
-          <p class="doc__label doc__label--sm">アカウントの統合</p>
+          <p class="doc__label">アカウントの統合</p>
         </article>
       </div>
     </section>
