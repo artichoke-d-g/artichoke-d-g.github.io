@@ -31,7 +31,7 @@
 
 :root {
   --design: min(100vw, 720px);
-  --u: calc(var(--design) / 512);
+  --u: 1.14px;
 
   --ink: #141C24;
   --muted: #6E7072;
@@ -217,7 +217,7 @@ a { color: inherit; text-decoration: none; }
 
 .service__name {
   margin: 0;
-  font-size: calc(21.4 * var(--u));
+  font-size: calc(18 * var(--u));
   line-height: 1.05;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -353,7 +353,7 @@ a { color: inherit; text-decoration: none; }
       <h2 class="section__title" id="service">Service</h2>
       <div class="service service--soon" id="account" aria-disabled="true">
         <img class="service__logo" src="./images/artichoke-logo.svg" alt="" width="20" height="20">
-        <p class="service__name">もうすぐ…</p>
+        <p class="service__name">Coming soon...</p>
       </div>
     </section>
 
