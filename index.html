@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Artichoke Development Group</title>
 <link rel="icon" href="./images/artichoke-logo.svg" type="image/svg+xml">
-<meta name="description" content="Artichoke Development Group は Sentaro と SK による開発グループです。Artichoke Account をはじめとするサービスを共同で開発・運営しています。">
+<meta name="description" content="Artichoke Development Group is a development group by Sentaro and SK. The two parties jointly develop and operate services such as Artichoke Account.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#B9FCFB">
 <link rel="canonical" href="https://artichoke-d-g.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Artichoke Development Group">
 <meta property="og:title" content="Artichoke Development Group">
-<meta property="og:description" content="Artichoke Development Group は Sentaro と SK による開発グループです。Artichoke Account をはじめとするサービスを共同で開発・運営しています。">
+<meta property="og:description" content="Artichoke Development Group is a development group by Sentaro and SK. The two parties jointly develop and operate services such as Artichoke Account.">
 <meta property="og:url" content="https://artichoke-d-g.github.io/">
 <meta property="og:image" content="https://artichoke-d-g.github.io/images/ogp.png">
-<meta property="og:locale" content="ja_JP">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Artichoke Development Group">
-<meta name="twitter:description" content="Artichoke Development Group は Sentaro と SK による開発グループです。Artichoke Account をはじめとするサービスを共同で開発・運営しています。">
+<meta name="twitter:description" content="Artichoke Development Group is a development group by Sentaro and SK. The two parties jointly develop and operate services such as Artichoke Account.">
 <meta name="twitter:image" content="https://artichoke-d-g.github.io/images/ogp.png">
 <style>
 @font-face {
@@ -235,6 +235,76 @@ a { color: inherit; text-decoration: none; }
   opacity: 0.5;
 }
 
+/* ---------- newsroom ---------- */
+
+.news {
+  display: block;
+  margin-top: calc(21 * var(--u));
+  padding: var(--card-padding);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+
+.news:hover {
+  transform: translateY(calc(-1 * var(--u)));
+  box-shadow: 0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(20, 28, 36, .085),
+              0 2px 6px rgba(20, 28, 36, .05);
+}
+
+.news__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(9 * var(--u));
+  font-size: calc(10.4 * var(--u));
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.news__tag {
+  padding: calc(3 * var(--u)) calc(8 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: rgba(0, 187, 187, .12);
+  color: #0A7776;
+  letter-spacing: 0;
+}
+
+.news__date {
+  color: var(--muted);
+}
+
+.news__title {
+  display: block;
+  margin-top: calc(11 * var(--u));
+  font-size: calc(17.4 * var(--u));
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.016em;
+}
+
+.news__summary {
+  display: block;
+  margin-top: calc(7 * var(--u));
+  color: var(--muted);
+  font-size: calc(12.4 * var(--u));
+  line-height: 1.55;
+  font-weight: 450;
+  letter-spacing: -0.012em;
+}
+
+.news__all {
+  margin: calc(13 * var(--u)) 0 0;
+  font-size: calc(11.6 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+
+.news__all a {
+  color: #0A7776;
+}
+
 /* ---------- documents ---------- */
 
 .docs {
@@ -284,6 +354,15 @@ a { color: inherit; text-decoration: none; }
   z-index: 1;
 }
 
+/* ---------- small screens ---------- */
+
+@media (max-width: 480px) {
+  .nav__inner { gap: calc(13 * var(--u)); }
+  .nav__links { gap: calc(12 * var(--u)); }
+  /* one document per row so the English labels have room inside the card */
+  .docs { grid-template-columns: 1fr; }
+}
+
 /* ---------- footer ---------- */
 
 .footer {
@@ -322,6 +401,7 @@ a { color: inherit; text-decoration: none; }
     <a class="nav__mark" href="./" aria-label="Artichoke Development Group"><img src="./images/artichoke-mono.svg" alt=""></a>
     <nav class="nav__links" aria-label="Main">
       <a href="./">Artichoke</a>
+      <a href="./newsroom/">Newsroom</a>
       <a href="https://search3958.github.io/">Sentaro</a>
       <a href="https://sk-hub.jp/">SK</a>
       <a href="#account">Account</a>
@@ -357,17 +437,31 @@ a { color: inherit; text-decoration: none; }
       </div>
     </section>
 
+    <section class="section" aria-labelledby="newsroom">
+      <h2 class="section__title" id="newsroom">Newsroom</h2>
+      <p class="section__lead">Press releases from Artichoke Development Group.</p>
+      <a class="news" href="./press/artichoke-development-group/">
+        <span class="news__meta">
+          <span class="news__tag">Joint Release</span>
+          <time class="news__date" datetime="2026-12-14">December 14, 2026</time>
+        </span>
+        <span class="news__title">Establishment of the Joint Development Organization “Artichoke Development Group”</span>
+        <span class="news__summary">Sentaro and SK Hub signed a business alliance agreement dated December 14, 2026, and established Artichoke Development Group. The 0F8 account and the SK Hub Systems account were integrated into Artichoke Account (Artichoke ID).</span>
+      </a>
+      <p class="news__all"><a href="./newsroom/">View all releases →</a></p>
+    </section>
+
     <section class="section" aria-labelledby="documents">
       <h2 class="section__title" id="documents">Documents</h2>
       <p class="section__lead">Please refer to the documents regarding the management of both parties.</p>
       <div class="docs">
         <article class="doc">
           <img class="doc__img" src="./images/document-1.svg" alt="">
-          <p class="doc__label">相互強化に関する<br>同意内容</p>
+          <p class="doc__label">Mutual Strengthening<br>Agreement</p>
         </article>
         <article class="doc">
           <img class="doc__img" src="./images/document-2.webp" alt="">
-          <p class="doc__label">アカウントの統合</p>
+          <p class="doc__label">Account Integration</p>
         </article>
       </div>
     </section>
