@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsroom | Artichoke Development Group</title>
+<link rel="icon" href="../images/artichoke-logo.svg" type="image/svg+xml">
+<meta name="description" content="Press releases from Artichoke Development Group, the joint development organization of Sentaro and SK.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#B9FCFB">
+<link rel="canonical" href="https://artichoke-d-g.github.io/newsroom/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Artichoke Development Group">
+<meta property="og:title" content="Newsroom | Artichoke Development Group">
+<meta property="og:description" content="Press releases from Artichoke Development Group, the joint development organization of Sentaro and SK.">
+<meta property="og:url" content="https://artichoke-d-g.github.io/newsroom/">
+<meta property="og:image" content="https://artichoke-d-g.github.io/images/ogp.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Newsroom | Artichoke Development Group">
+<meta name="twitter:description" content="Press releases from Artichoke Development Group, the joint development organization of Sentaro and SK.">
+<meta name="twitter:image" content="https://artichoke-d-g.github.io/images/ogp.png">
+<style>
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("../frameworks/fonts/GoogleSansFlex-VariableFont_ROND,opsz,slnt,wdth,wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --design: min(100vw, 720px);
+  --u: 1.14px;
+
+  --ink: #141C24;
+  --muted: #6E7072;
+  --muted-soft: #7A7C7C;
+  --page: #F5F5F5;
+  --surface: #ffffff;
+  --brand: #00BBBB;
+  --brand-ink: #0A7776;
+
+  --gutter: calc(45 * var(--u));
+  --section-gap: calc(31 * var(--u));
+  --field-gap: calc(17 * var(--u));
+  --card-radius: calc(12 * var(--u));
+  --card-padding: calc(21 * var(--u));
+  --card-shadow: 0 calc(6 * var(--u)) calc(20 * var(--u)) rgba(20, 28, 36, .055),
+                 0 1px 3px rgba(20, 28, 36, .04);
+}
+
+:root { color-scheme: light; }
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Google Sans Flex", system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-weight: 400;
+  font-synthesis-weight: none;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- nav ---------- */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(35 * var(--u));
+  background: rgba(255, 255, 255, 0.733);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+}
+
+.nav__mark {
+  display: flex;
+  align-items: center;
+  margin-right: calc(-1 * var(--u));
+}
+
+.nav__mark img {
+  width: calc(15 * var(--u));
+  height: auto;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  font-size: calc(9.2 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #0B1014;
+  white-space: nowrap;
+}
+
+.nav__links a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: calc(3 * var(--u));
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  display: grid;
+  place-items: center;
+  height: calc(150 * var(--u));
+  background: #00BBBB url("../images/top-bg.svg") center / cover no-repeat;
+}
+
+.hero__logo {
+  width: calc(200 * var(--u));
+  height: auto;
+  margin-top: calc(35 * var(--u));
+}
+
+/* ---------- layout ---------- */
+
+.shell {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  margin-top: var(--section-gap);
+}
+
+.section__title {
+  margin: 0;
+  font-size: calc(26.6 * var(--u));
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.014em;
+}
+
+.section__lead {
+  margin: calc(9 * var(--u)) 0 0;
+  max-width: calc(430 * var(--u));
+  color: var(--muted);
+  font-size: calc(12.9 * var(--u));
+  line-height: 1.21;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+
+/* ---------- release list ---------- */
+
+.news-list {
+  list-style: none;
+  margin: calc(21 * var(--u)) 0 0;
+  padding: 0;
+}
+
+.news-list > li + li {
+  margin-top: var(--field-gap);
+}
+
+.news-card {
+  display: block;
+  padding: var(--card-padding);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+
+.news-card:hover {
+  transform: translateY(calc(-1 * var(--u)));
+  box-shadow: 0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(20, 28, 36, .085),
+              0 2px 6px rgba(20, 28, 36, .05);
+}
+
+.news-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(9 * var(--u));
+  font-size: calc(10.4 * var(--u));
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.news-card__tag {
+  padding: calc(3 * var(--u)) calc(8 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background: rgba(0, 187, 187, .12);
+  color: var(--brand-ink);
+  letter-spacing: 0;
+}
+
+.news-card__date {
+  color: var(--muted);
+}
+
+.news-card__title {
+  margin: calc(11 * var(--u)) 0 0;
+  font-size: calc(17.4 * var(--u));
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.016em;
+}
+
+.news-card__summary {
+  margin: calc(7 * var(--u)) 0 0;
+  color: var(--muted);
+  font-size: calc(12.4 * var(--u));
+  line-height: 1.55;
+  font-weight: 450;
+  letter-spacing: -0.012em;
+}
+
+.news-card__more {
+  display: inline-block;
+  margin-top: calc(13 * var(--u));
+  color: var(--brand-ink);
+  font-size: calc(11.6 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+
+/* ---------- small screens: keep the type size, give the text more room ---------- */
+
+@media (max-width: 480px) {
+  .shell { padding-inline: calc(26 * var(--u)); }
+  .nav__inner { gap: calc(13 * var(--u)); }
+  .nav__links { gap: calc(12 * var(--u)); }
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  margin-top: calc(41 * var(--u));
+  padding-bottom: calc(26 * var(--u));
+  text-align: center;
+}
+
+.footer__logo {
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  margin-inline: auto;
+}
+
+.footer__tagline {
+  margin: calc(9 * var(--u)) 0 0;
+  color: var(--muted-soft);
+  font-size: calc(11.9 * var(--u));
+  line-height: 1.3;
+  font-weight: 450;
+}
+
+.footer__signature {
+  margin: calc(8 * var(--u)) 0 0;
+  font-size: calc(15.6 * var(--u));
+  line-height: 1.3;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__mark" href="../" aria-label="Artichoke Development Group"><img src="../images/artichoke-mono.svg" alt=""></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../">Artichoke</a>
+      <a href="./" aria-current="page">Newsroom</a>
+      <a href="https://search3958.github.io/">Sentaro</a>
+      <a href="https://sk-hub.jp/">SK</a>
+      <a href="../#account">Account</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Artichoke Development Group">
+    <img class="hero__logo" src="../images/top-logo.svg" alt="Artichoke Development Group">
+  </section>
+
+  <div class="shell">
+    <section class="section" aria-labelledby="newsroom">
+      <h1 class="section__title" id="newsroom">Newsroom</h1>
+      <p class="section__lead">Press releases from Artichoke Development Group. Announcements about Artichoke Account and the shared services of Sentaro and SK are published here.</p>
+
+      <ol class="news-list">
+        <li>
+          <a class="news-card" href="../press/artichoke-development-group/">
+            <div class="news-card__meta">
+              <span class="news-card__tag">Joint Release</span>
+              <time class="news-card__date" datetime="2026-12-14">December 14, 2026</time>
+            </div>
+            <h2 class="news-card__title">Establishment of the Joint Development Organization “Artichoke Development Group”</h2>
+            <p class="news-card__summary">Sentaro and SK Hub signed a business alliance agreement dated December 14, 2026, and established Artichoke Development Group. The two parties also agreed to integrate the 0F8 account and the SK Hub Systems account into the common platform Artichoke Account (Artichoke ID).</p>
+            <span class="news-card__more">Read the release →</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <img class="footer__logo" src="../images/artichoke-logo.svg" alt="" width="20" height="20">
+    <p class="footer__tagline">A wonderful ecosystem for you.</p>
+    <p class="footer__signature">We are Artichoke.</p>
+  </footer>
+</main>
+
+</body>
+</html>
