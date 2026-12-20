@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll) excludes dot-directories such as .well-known by default.
+# Include it so the WebAuthn Related Origin Requests file is published at
+# https://artichoke-d-g.github.io/.well-known/webauthn (served as JSON content).
+include:
+  - ".well-known"
