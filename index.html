@@ -208,6 +208,13 @@ a { color: inherit; text-decoration: none; }
   border-radius: calc(11 * var(--u));
   background: var(--surface);
   box-shadow: var(--card-shadow);
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+
+.service:hover {
+  transform: translateY(calc(-1 * var(--u)));
+  box-shadow: 0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(20, 28, 36, .085),
+              0 2px 6px rgba(20, 28, 36, .05);
 }
 
 .service__logo {
@@ -221,18 +228,6 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.05;
   font-weight: 400;
   letter-spacing: -0.02em;
-}
-
-/* coming-soon state: content stays readable but clearly inactive */
-.service--soon {
-  cursor: default;
-  /* keep the card clear of the sticky header when jumped to from the nav */
-  scroll-margin-top: calc(45 * var(--u));
-}
-
-.service--soon .service__logo,
-.service--soon .service__name {
-  opacity: 0.5;
 }
 
 /* ---------- newsroom ---------- */
@@ -404,7 +399,7 @@ a { color: inherit; text-decoration: none; }
       <a href="./newsroom/">Newsroom</a>
       <a href="https://search3958.github.io/">Sentaro</a>
       <a href="https://sk-hub.jp/">SK</a>
-      <a href="#account">Account</a>
+      <a href="https://artichoke-d-g.github.io/artichoke-account/">Account</a>
     </nav>
   </div>
 </header>
@@ -431,10 +426,10 @@ a { color: inherit; text-decoration: none; }
 
     <section class="section" aria-labelledby="service">
       <h2 class="section__title" id="service">Service</h2>
-      <div class="service service--soon" id="account" aria-disabled="true">
+      <a class="service" id="account" href="https://artichoke-d-g.github.io/artichoke-account/">
         <img class="service__logo" src="./images/artichoke-logo.svg" alt="" width="20" height="20">
-        <p class="service__name">Coming soon...</p>
-      </div>
+        <span class="service__name">Artichoke Account</span>
+      </a>
     </section>
 
     <section class="section" aria-labelledby="newsroom">
