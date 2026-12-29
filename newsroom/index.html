@@ -71,54 +71,209 @@ img { display: block; }
 
 a { color: inherit; text-decoration: none; }
 
-/* ---------- nav ---------- */
+/* ---------- header: Artichoke common header v2 (same header as Artichoke Account) ---------- */
 
-.nav {
+/* Artichoke Account uses the shared header from frameworks/headerv2.js. These static pages
+   reproduce that header with the same structure, height (52px), colors, typography and
+   mobile menu button, adding the site's Newsroom link in the same style. */
+
+header.ah-header {
   position: fixed;
-  top: 0;
+  top: -1px;
   left: 0;
   right: 0;
-  z-index: 50;
+  z-index: 999999;
   display: flex;
-  align-items: center;
   justify-content: center;
-  height: calc(35 * var(--u));
+  align-items: center;
+  height: 52px;
+  padding: 0;
+  color: #000;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: normal;
   background: rgba(255, 255, 255, 0.733);
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
 }
 
-.nav__inner {
-  display: flex;
+header.ah-header > a {
+  padding: 20px 12px;
+  color: #000;
+  text-decoration: none;
+}
+
+.ah-logo-image {
+  display: inline-flex;
   align-items: center;
-  gap: calc(16 * var(--u));
+  justify-content: center;
 }
 
-.nav__mark {
-  display: flex;
-  align-items: center;
-  margin-right: calc(-1 * var(--u));
+.ah-logo-image img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 
-.nav__mark img {
-  width: calc(15 * var(--u));
-  height: auto;
+.ah-menu-button,
+.ah-menu,
+.ah-backdrop {
+  display: none;
 }
 
-.nav__links {
-  display: flex;
-  align-items: center;
-  gap: calc(16 * var(--u));
-  font-size: calc(9.2 * var(--u));
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #0B1014;
-  white-space: nowrap;
+@media (max-width: 680px) {
+  header.ah-header {
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 0 12px;
+  }
+
+  header.ah-header > a:not(.ah-logo) {
+    display: none;
+  }
+
+  header.ah-header > .ah-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    box-sizing: border-box;
+    width: 44px;
+    height: 52px;
+    padding: 0;
+  }
+
+  .ah-menu-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #000;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  .ah-menu-button-line {
+    position: absolute;
+    left: 12px;
+    width: 20px;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: 999px;
+    transform-origin: center;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+  }
+
+  .ah-menu-button-line:first-child {
+    transform: translateY(-3px);
+  }
+
+  .ah-menu-button-line:last-child {
+    transform: translateY(3px);
+  }
+
+  .ah-menu-button.is-open .ah-menu-button-line:first-child {
+    transform: rotate(45deg);
+  }
+
+  .ah-menu-button.is-open .ah-menu-button-line:last-child {
+    transform: rotate(-45deg);
+  }
+
+  .ah-backdrop {
+    display: block;
+    position: fixed;
+    top: var(--ah-header-bottom, 51px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999997;
+    background: rgba(232, 232, 232, 0.28);
+    -webkit-backdrop-filter: blur(14px) saturate(0.9);
+    backdrop-filter: blur(14px) saturate(0.9);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 320ms;
+  }
+
+  .ah-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+  }
+
+  .ah-menu {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999998;
+    overflow: hidden;
+    box-sizing: border-box;
+    height: 0;
+    padding-top: 52px;
+    background: #fff;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: height 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, visibility 0s linear 380ms;
+  }
+
+  .ah-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: height 300ms cubic-bezier(0.5, 0.22, 0, 1), opacity 220ms ease, visibility 0s linear 0s;
+  }
+
+  .ah-menu-inner {
+    box-sizing: border-box;
+    width: calc(100% - 40px);
+    margin: 0 auto;
+    padding: 25px 0 30px;
+  }
+
+  .ah-menu-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ah-menu-list li {
+    margin: 0;
+    padding: 0;
+  }
+
+  .ah-menu-link {
+    display: block;
+    padding: 8px 0;
+    color: #000;
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 500;
+    text-decoration: none;
+  }
 }
 
-.nav__links a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: calc(3 * var(--u));
+@media (prefers-reduced-motion: reduce) {
+  .ah-menu,
+  .ah-menu-button-line,
+  .ah-backdrop {
+    transition-duration: 1ms !important;
+  }
 }
 
 /* ---------- hero ---------- */
@@ -246,8 +401,6 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 480px) {
   .shell { padding-inline: calc(26 * var(--u)); }
-  .nav__inner { gap: calc(13 * var(--u)); }
-  .nav__links { gap: calc(12 * var(--u)); }
 }
 
 /* ---------- footer ---------- */
@@ -280,21 +433,37 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -0.02em;
 }
 </style>
+<script src="../frameworks/site-header.js" defer></script>
 </head>
 <body>
 
-<header class="nav">
-  <div class="nav__inner">
-    <a class="nav__mark" href="../" aria-label="Artichoke Development Group"><img src="../images/artichoke-mono.svg" alt=""></a>
-    <nav class="nav__links" aria-label="Main">
-      <a href="../">Artichoke</a>
-      <a href="./" aria-current="page">Newsroom</a>
-      <a href="https://search3958.github.io/">Sentaro</a>
-      <a href="https://sk-hub.jp/">SK</a>
-      <a href="https://artichoke-d-g.github.io/artichoke-account/">Account</a>
-    </nav>
-  </div>
+<header class="ah-header">
+  <a class="ah-logo" href="../" aria-label="Home">
+    <span class="ah-logo-image" aria-hidden="true"><img src="../images/artichoke-mono.svg" alt="" width="24" height="24"></span>
+  </a>
+  <a href="../">Artichoke</a>
+  <a href="../newsroom/" aria-current="page">Newsroom</a>
+  <a href="https://search3958.github.io/">Sentaro</a>
+  <a href="https://sk-hub.jp/">SK</a>
+  <a href="https://artichoke-d-g.github.io/artichoke-account/">Account</a>
+  <button class="ah-menu-button" type="button" aria-expanded="false" aria-label="Menu" aria-controls="ah-menu">
+    <span class="ah-menu-button-line"></span>
+    <span class="ah-menu-button-line"></span>
+  </button>
 </header>
+
+<div class="ah-backdrop" id="ah-backdrop"></div>
+<nav class="ah-menu" id="ah-menu" aria-label="Menu" aria-hidden="true">
+  <div class="ah-menu-inner">
+    <ul class="ah-menu-list">
+      <li><a class="ah-menu-link" href="../">Artichoke</a></li>
+      <li><a class="ah-menu-link" href="../newsroom/" aria-current="page">Newsroom</a></li>
+      <li><a class="ah-menu-link" href="https://search3958.github.io/">Sentaro</a></li>
+      <li><a class="ah-menu-link" href="https://sk-hub.jp/">SK</a></li>
+      <li><a class="ah-menu-link" href="https://artichoke-d-g.github.io/artichoke-account/">Account</a></li>
+    </ul>
+  </div>
+</nav>
 
 <main>
   <section class="hero" aria-label="Artichoke Development Group">
