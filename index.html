@@ -358,6 +358,10 @@ header.ah-header > a {
 
 /* ---------- new year 2027 banner ---------- */
 
+/* The banner is hidden until the inline gate in <head> marks <html> as .ny-open
+   (from 2027-01-01 00:00 JST, or immediately with ?newyear=1). */
+html:not(.ny-open) #ny2027-section { display: none !important; }
+
 .ny__banner {
   position: relative;
   display: flex;
@@ -709,6 +713,19 @@ header.ah-header > a {
   letter-spacing: -0.02em;
 }
 </style>
+<!-- 2027 New Year banner gate: shown from 2027-01-01 00:00 JST. Runs inline before first paint so the banner never flashes early.
+     Preview: ?newyear=1 forces it visible, ?newyear=0 forces it hidden. Without JavaScript the banner stays hidden. -->
+<script>
+(function () {
+  var q = null;
+  try { q = new URLSearchParams(window.location.search).get('newyear'); } catch (e) {}
+  var show;
+  if (q === '1') show = true;
+  else if (q === '0') show = false;
+  else show = Date.now() >= Date.parse('2027-01-01T00:00:00+09:00');
+  document.documentElement.classList.add(show ? 'ny-open' : 'ny-closed');
+})();
+</script>
 <script src="./frameworks/site-header.js" defer></script>
 </head>
 <body>
@@ -761,7 +778,7 @@ header.ah-header > a {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="ny2027">
+    <section class="section" id="ny2027-section" aria-labelledby="ny2027" data-show-from="2027-01-01T00:00:00+09:00">
       <div class="ny__banner">
         <svg class="ny__cloud-defs" aria-hidden="true" focusable="false">
           <defs>
@@ -781,8 +798,7 @@ header.ah-header > a {
           <p class="ny__greet">Happy New Year</p>
         </div>
         <div class="ny__actions">
-          <!-- data-pending: SK's New Year 2027 message URL is not published yet (checked 2026-12-31); falls back to sk-hub.jp -->
-          <a class="ny__btn" href="https://sk-hub.jp/" data-pending="sk-new-year-2027" data-pending-note="Replace with SK's published 2027 New Year message URL">SK's Message <svg class="ny__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.75 8h10.5M9.25 3.75 13.5 8l-4.25 4.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="ny__btn" href="https://sk-hub.jp/press/new-year-2027/">SK's Message <svg class="ny__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.75 8h10.5M9.25 3.75 13.5 8l-4.25 4.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="ny__btn" href="https://ceephi.com/i/sentaro/newsroom/article?slug=2027-business-plan&lang=ja">Sentaro's Message <svg class="ny__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.75 8h10.5M9.25 3.75 13.5 8l-4.25 4.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
