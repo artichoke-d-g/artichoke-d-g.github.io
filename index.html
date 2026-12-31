@@ -356,6 +356,126 @@ header.ah-header > a {
   letter-spacing: -0.02em;
 }
 
+/* ---------- new year 2027 banner ---------- */
+
+.ny__banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(20 * var(--u));
+  min-height: calc(120 * var(--u));
+  padding: calc(22 * var(--u)) calc(26 * var(--u));
+  border-radius: calc(14 * var(--u));
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background:
+    radial-gradient(120% 150% at 100% 100%, rgba(255, 132, 104, .18) 0%, rgba(255, 132, 104, 0) 55%),
+    linear-gradient(135deg, #C8102E 0%, #BB0F2B 48%, #9C0C23 100%);
+  box-shadow: 0 calc(12 * var(--u)) calc(30 * var(--u)) rgba(140, 12, 32, .24),
+              0 2px 6px rgba(140, 12, 32, .16);
+}
+
+.ny__clouds {
+  position: absolute;
+  right: calc(-20 * var(--u));
+  bottom: calc(-8 * var(--u));
+  width: calc(420 * var(--u));
+  height: auto;
+  max-width: 82%;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ny__copy {
+  position: relative;
+  min-width: 0;
+}
+
+.ny__year {
+  margin: 0;
+  color: #FFE9A8;
+  font-size: calc(50 * var(--u));
+  line-height: .95;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.ny__greet {
+  margin: calc(7 * var(--u)) 0 0;
+  color: #fff;
+  font-size: calc(14 * var(--u));
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+.ny__actions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+  flex: 0 0 auto;
+}
+
+.ny__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(14 * var(--u));
+  min-width: calc(164 * var(--u));
+  padding: calc(9 * var(--u)) calc(18 * var(--u));
+  border-radius: 999px;
+  background: #fff;
+  color: #A80F2A;
+  font-size: calc(12.6 * var(--u));
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(80, 0, 14, .18);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.ny__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(80, 0, 14, .24);
+}
+
+.ny__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.ny__arrow {
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+@media (max-width: 480px) {
+  .ny__banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(15 * var(--u));
+    padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(22 * var(--u));
+  }
+
+  .ny__year { font-size: calc(46 * var(--u)); }
+
+  .ny__greet { font-size: calc(13.4 * var(--u)); }
+
+  .ny__btn { min-width: 0; width: 100%; }
+
+  .ny__clouds {
+    right: calc(-22 * var(--u));
+    bottom: calc(-8 * var(--u));
+    width: calc(200 * var(--u));
+    max-width: 82%;
+  }
+}
+
 /* ---------- service ---------- */
 
 .service {
@@ -595,6 +715,30 @@ header.ah-header > a {
           <img class="person__logo" src="./images/sk-logo.png" alt="" width="128" height="143">
           <p class="person__name">SK</p>
         </a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ny2027">
+      <div class="ny__banner">
+        <svg class="ny__clouds" viewBox="0 0 300 150" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="ny-cloud" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>
+          </defs>
+          <use href="#ny-cloud" transform="translate(22 52) scale(3.2)" fill="#FFC7B8" fill-opacity=".16"/>
+          <use href="#ny-cloud" transform="translate(120 72) scale(4.2)" fill="#7E081C" fill-opacity=".38"/>
+          <use href="#ny-cloud" transform="translate(70 60) scale(2.4)" fill="none" stroke="#FFE3DA" stroke-opacity=".34" stroke-width=".32"/>
+          <use href="#ny-cloud" transform="translate(196 46) scale(3.6)" fill="#6F0618" fill-opacity=".40"/>
+          <use href="#ny-cloud" transform="translate(0 86) scale(2.9)" fill="#7E081C" fill-opacity=".30"/>
+        </svg>
+        <div class="ny__copy">
+          <h2 class="ny__year" id="ny2027">2027</h2>
+          <p class="ny__greet">Happy New Year</p>
+        </div>
+        <div class="ny__actions">
+          <!-- data-pending: SK's New Year 2027 message URL is not published yet (checked 2026-12-31); falls back to sk-hub.jp -->
+          <a class="ny__btn" href="https://sk-hub.jp/" data-pending="sk-new-year-2027" data-pending-note="Replace with SK's published 2027 New Year message URL">SK's Message <span class="ny__arrow" aria-hidden="true">→</span></a>
+          <a class="ny__btn" href="https://search3958.github.io/i/sentaro/newsroom/article.html?slug=2027-business-plan&amp;lang=ja">Sentaro's Message <span class="ny__arrow" aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
